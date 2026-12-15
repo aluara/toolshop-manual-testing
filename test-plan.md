@@ -1,6 +1,6 @@
 # Test Plan: Toolshop (Practice Software Testing)
 
-**Author:** Borys Sheika · **Date:** 15.12.2026 · **Version:** 1.0
+**Author:** Borys Sheika · **Version:** 1.0
 
 ---
 
