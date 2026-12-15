@@ -79,6 +79,7 @@ Risk = Likelihood (1–3) × Impact (1–3).
 | OS | macOS Golden Gate 27.2.1 |
 | Accounts | Guest; demo accounts listed on the sign-in page; self-registered test accounts |
 | Test data | Fake data only. No real personal or payment details. |
+| Data lifetime | The demo database resets regularly: test accounts and orders are temporary, and invoice numbers start over. Bug reports describe how to create the data they need. |
 
 ## 6. Tools
 
