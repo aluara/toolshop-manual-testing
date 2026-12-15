@@ -1,6 +1,6 @@
 # Exploratory Session 3: Cart and Checkout
 
-**Date:** 15–16.12.2026 · **Duration:** ~1h30 · **Tester:** Borys Sheika
+**Tester:** Borys Sheika
 
 ## Charter
 Explore the checkout flow (cart → sign in → billing address → payment) with valid and invalid data to discover validation and calculation problems.
@@ -44,7 +44,7 @@ Registered customer account; cart with Combination Pliers ($14.15), Bolt Cutters
 - An order can be completed; the server charged for the saved quantity (2), not the 1.5 shown on screen (confirms TQ-10).
 
 ## Notes
-The demo database resets regularly: old test accounts disappear and invoice numbers start over (INV-2026000023 one evening, INV-2026000013 later). Not a bug, but test data has to be recreated.
+The demo database resets regularly: old test accounts disappear and invoice numbers start over (an earlier order got INV-2026000023, a later one INV-2026000013). Not a bug, but test data has to be recreated.
 
 ## Not covered yet
 Everything in the charter was covered.
