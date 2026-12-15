@@ -1,6 +1,6 @@
 # Exploratory Session 1: Search
 
-**Date:** 30.11.2026 · **Duration:** ~35 min · **Tester:** Borys Sheika
+**Tester:** Borys Sheika
 
 ## Charter
 Explore product search with valid, empty, short, long and special-character queries to discover validation and feedback problems.
