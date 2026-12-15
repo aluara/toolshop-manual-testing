@@ -141,7 +141,7 @@
 ### TQ-15: Session expires after 5 minutes without warning
 - **Steps:** 1) Sign in and note the time. 2) Add a product and start checkout. 3) After more than 5 minutes, click any link or continue checkout.
 - **Expected:** The session lasts long enough to finish a purchase or is renewed while the user is active; a warning before logout.
-- **Actual:** The user is logged out without warning; the header shows "Sign in" and checkout asks to log in again. Observed: signed in 22:28, logged out by 22:36.
+- **Actual:** The user is logged out without warning; the header shows "Sign in" and checkout asks to log in again.
 - **Evidence:** the login token in localStorage ("auth-token") is valid for exactly 5 minutes (its iat and exp fields are 5 minutes apart).
 - **Note:** may be deliberate on this demo site, but it makes checkout hard to finish in a real shop.
 - **Severity:** Major · **Priority:** Medium
