@@ -1,6 +1,6 @@
 # Bug Reports: Toolshop
 
-15 defects found and reported in Jira (space "Toolshop QA", key TQ). The Jira space is private, so the reports are copied here.
+20 defects found and reported in Jira (space "Toolshop QA", key TQ). The Jira space is private, so the reports are copied here.
 
 **Environment (all bugs):** https://practicesoftwaretesting.com (v5.0) · Chrome 158.0.8127.38 (arm64) · macOS Golden Gate 27.2.1
 
@@ -23,9 +23,14 @@
 | TQ-13 | Account number field (Bank Transfer) accepts digits only, so IBANs can't be entered | Payment | **Major** | **High** |
 | TQ-14 | Bank name field (Bank Transfer) rejects digits, so real bank names like "N26" can't be entered | Payment | Minor | Low |
 | TQ-15 | Customer session expires after 5 minutes without warning, which interrupts checkout | Login / session | **Major** | Medium |
+| TQ-16 | "Payment was successful" is shown before the order is confirmed | Payment | Minor | Medium |
+| TQ-17 | Payment step shows no order total or installment amount | Payment | Minor | Medium |
+| TQ-18 | Cart icon still shows the old item count on the order confirmation page | Checkout | Trivial | Low |
+| TQ-19 | Empty Card Holder Name shows "Unknown error" instead of a clear message | Payment | Minor | Medium |
+| TQ-20 | Digits in Card Holder Name show an empty error box, and the old "Unknown error" stays on screen | Payment | Minor | Medium |
 
-- **By severity:** 3 Major · 11 Minor · 1 Trivial
-- **By area:** Registration & profile 9 · Checkout & payment 4 · Cart 1 · Search 1 · Session 1
+- **By severity:** 3 Major · 15 Minor · 2 Trivial
+- **By area:** Checkout & payment 9 · Registration & profile 8 · Cart 1 · Search 1 · Session 1
 
 ---
 
@@ -138,3 +143,35 @@
 - **Evidence:** the login token in localStorage ("auth-token") is valid for exactly 5 minutes (its iat and exp fields are 5 minutes apart).
 - **Note:** may be deliberate on this demo site, but it makes checkout hard to finish in a real shop.
 - **Severity:** Major · **Priority:** Medium
+
+### TQ-16: "Payment was successful" is shown before the order is confirmed
+- **Steps:** 1) Go through checkout to Payment. 2) Select any payment method (e.g., Buy Now Pay Later with 3 installments, Cash on Delivery or Gift Card) and fill in valid data. 3) Click "Check payment".
+- **Expected:** A neutral message such as "Payment details are valid"; the order is described as paid only after the user clicks "Confirm".
+- **Actual:** A green "Payment was successful" message appears while the order isn't placed yet; "Confirm" still has to be clicked. A user may think the purchase is complete and leave without an order.
+- **Note:** seen with Buy Now Pay Later, Cash on Delivery, Gift Card and Credit Card.
+- **Severity:** Minor · **Priority:** Medium
+
+### TQ-17: Payment step shows no order total or installment amount
+- **Steps:** 1) Go through checkout to Payment. 2) Select "Buy Now Pay Later". 3) Open the "Monthly Installments" list.
+- **Expected:** The Payment step shows the order total and, for Buy Now Pay Later, the amount per installment (e.g., "3 × $8.39").
+- **Actual:** No order total and no installment amounts. The user chooses how to pay, and how many installments, without seeing the amount.
+- **Severity:** Minor · **Priority:** Medium
+
+### TQ-18: Cart icon keeps the old item count on the confirmation page
+- **Steps:** 1) Add a product with quantity 2. 2) Complete checkout and click "Confirm". 3) Look at the cart icon on the "Thanks for your order!" page.
+- **Expected:** The cart icon is empty after the order.
+- **Actual:** The cart icon still shows "2" (order INV-2026000023); it clears only after opening another page.
+- **Severity:** Trivial · **Priority:** Low
+
+### TQ-19: Empty Card Holder Name shows "Unknown error"
+- **Steps:** 1) Go through checkout to Payment. 2) Select "Credit Card". 3) Fill in a test card number (4111-1111-1111-1110), expiry 01/2027 and CVV 1232. 4) Leave Card Holder Name empty. 5) Click "Check payment".
+- **Expected:** A message under the field says what's wrong, e.g., "Card holder name is required."
+- **Actual:** A generic "Unknown error" that doesn't say which field is wrong or how to fix it.
+- **Severity:** Minor · **Priority:** Medium
+
+### TQ-20: Digits in Card Holder Name show an empty error box
+- **Steps:** 1) Repeat TQ-19 steps 1–5 ("Unknown error" appears). 2) Type "111" in Card Holder Name.
+- **Expected:** One error under the field explains the problem (e.g., "Card holder name can only contain letters and spaces"), and the old "Unknown error" disappears.
+- **Actual:** An empty red error box with no text appears, and "Unknown error" stays until "Check payment" is clicked again: two error boxes, neither explains the problem.
+- **Note:** control test: a valid name ("ABCD ABCD ABCD ABCD") passes the payment check.
+- **Severity:** Minor · **Priority:** Medium
