@@ -1,6 +1,6 @@
 # Exploratory Session 2: Registration and Profile
 
-**Dates:** 30.11.2026 and 15.12.2026 · **Duration:** ~1 h 15 min in total · **Tester:** Borys Sheika
+**Tester:** Borys Sheika
 
 ## Charter
 Explore customer registration and profile editing with empty, boundary and invalid values to discover validation problems and inconsistencies between pages.
