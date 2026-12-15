@@ -1,6 +1,6 @@
 # Bug Reports: Toolshop
 
-20 defects found and reported in Jira (space "Toolshop QA", key TQ). The Jira space is private, so the reports are copied here.
+21 defects found and reported in Jira (space "Toolshop QA", key TQ). The Jira space is private, so the reports are copied here.
 
 **Environment (all bugs):** https://practicesoftwaretesting.com (v5.0) · Chrome 158.0.8127.38 (arm64) · macOS Golden Gate 27.2.1
 
@@ -28,9 +28,10 @@
 | TQ-18 | Cart icon still shows the old item count on the order confirmation page | Checkout | Trivial | Low |
 | TQ-19 | Empty Card Holder Name shows "Unknown error" instead of a clear message | Payment | Minor | Medium |
 | TQ-20 | Digits in Card Holder Name show an empty error box, and the old "Unknown error" stays on screen | Payment | Minor | Medium |
+| TQ-21 | Invoice is not shown in My account after a confirmed order; the invoices API returns an empty list | Orders / account | **Major** | **High** |
 
-- **By severity:** 3 Major · 15 Minor · 2 Trivial
-- **By area:** Checkout & payment 9 · Registration & profile 8 · Cart 1 · Search 1 · Session 1
+- **By severity:** 4 Major · 15 Minor · 2 Trivial
+- **By area:** Checkout, payment & orders 10 · Registration & profile 8 · Cart 1 · Search 1 · Session 1
 
 ---
 
@@ -40,6 +41,7 @@
 - **TQ-13 (IBAN):** the bank transfer form only accepts numeric account numbers. Every European customer, including Ukraine, uses an IBAN with letters, so bank transfer is impossible for them. A requirements defect found with payments domain knowledge.
 - **TQ-9 (inconsistent rules):** registration accepted a phone number that the profile page later rejects, so the user can't save any profile change. Found by connecting two parts of the product.
 - **TQ-15 (session):** observed being logged out after a few minutes; measured the login token's lifetime (5 minutes) instead of reporting "it happens randomly".
+- **TQ-21 (missing invoice):** the Network tab showed GET /invoices returning 200 with an empty list. A 200 (not 401) ruled out an expired session, so the problem is on the server. Reproduced twice before reporting.
 
 ---
 
@@ -175,3 +177,12 @@
 - **Actual:** An empty red error box with no text appears, and "Unknown error" stays until "Check payment" is clicked again: two error boxes, neither explains the problem.
 - **Note:** control test: a valid name ("ABCD ABCD ABCD ABCD") passes the payment check.
 - **Severity:** Minor · **Priority:** Medium
+
+### TQ-21: Invoice is not shown in My account after a confirmed order
+- **Preconditions:** a registered customer account (newly created, because the demo database resets regularly).
+- **Steps:** 1) Sign in. 2) Add any product and go through checkout; the Sign in step confirms the user is logged in. 3) Select Cash on Delivery, click "Check payment", then "Confirm". 4) Note the invoice number. 5) Open My account → Invoices and reload.
+- **Expected:** The new invoice is listed with its number, billing address, date and total.
+- **Actual:** The Invoices page is empty, although the order was confirmed ("Your invoice number is INV-2026000016") and the header shows the logged-in user. GET /invoices returns 200 with "data": [] and "total": 0.
+- **Reproducibility:** 2/2 (INV-2026000013 and INV-2026000016).
+- **Note:** a 200 status rules out an expired session (that would be 401, see TQ-15), so the server knows the user but returns no invoices.
+- **Severity:** Major · **Priority:** High
