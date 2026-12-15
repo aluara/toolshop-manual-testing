@@ -1,6 +1,6 @@
 # Exploratory Session 3: Cart and Checkout
 
-**Date:** 15.12.2026 · **Duration:** ~45 min · **Tester:** Borys Sheika
+**Date:** 15–16.12.2026 · **Duration:** ~1h15 · **Tester:** Borys Sheika
 
 ## Charter
 Explore the checkout flow (cart → sign in → billing address → payment) with valid and invalid data to discover validation and calculation problems.
@@ -14,6 +14,8 @@ Registered customer account; cart with Combination Pliers ($14.15), Bolt Cutters
 - Navigation between checkout steps
 - Bank Transfer fields with real-world bank names and account number formats, plus control tests
 - Session lifetime after login
+- All five payment methods: Bank Transfer, Cash on Delivery, Credit Card, Buy Now Pay Later, Gift Card
+- Completing an order end to end (invoice INV-2026000023)
 
 ## Findings (bugs filed)
 | ID | Finding |
@@ -24,14 +26,23 @@ Registered customer account; cart with Combination Pliers ($14.15), Bolt Cutters
 | TQ-13 | Account number must be numeric, so IBANs can't be entered |
 | TQ-14 | Bank name rejects "N26" |
 | TQ-15 | Session ends after 5 minutes without warning (token lifetime measured) |
+| TQ-16 | "Payment was successful" is shown before the order is confirmed (all payment methods) |
+| TQ-17 | Payment step shows no order total or installment amount |
+| TQ-18 | Cart icon still shows the old item count on the order confirmation page |
+| TQ-19 | Empty Card Holder Name shows "Unknown error" |
+| TQ-20 | Digits in Card Holder Name show an empty error box; the old "Unknown error" stays |
 
 ## Works as intended
 - Totals for whole quantities are correct (e.g., 13 × $12.58 = $163.54, cart total adds up).
 - Quantity -1 reverts to 1 (an error message would be clearer).
 - Bank name and account name reject special characters like "!".
+- Buy Now Pay Later: "Check payment" stays disabled until the number of installments is chosen.
+- Credit Card: an expiry date in the past is rejected; CVV accepts only 3 or 4 digits; a valid card holder name passes.
+- Cash on Delivery and Gift Card (16-character number, 4-character code) pass the payment check.
+- An order can be completed; the server charged for the saved quantity (2), not the 1.5 shown on screen (confirms TQ-10).
 
 ## Not covered yet
-Credit Card, Gift Card and Buy Now Pay Later fields; completing an order; invoice in My account.
+Invoice in My account (needs an order placed as a registered customer).
 
 ## Techniques used
 Equivalence partitioning (whole vs fractional vs negative quantities), control tests, payments domain knowledge (IBAN format), measuring instead of guessing (token expiry).
